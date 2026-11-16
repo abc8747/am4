@@ -57,8 +57,8 @@ pub fn co2_cargo(
 }
 
 #[inline]
-pub fn contribution(total_distance: Distance, game_mode: GameMode, ci: Ci) -> f32 {
-    let d = total_distance.get();
+pub fn contribution(direct_distance: Distance, game_mode: GameMode, ci: Ci) -> f32 {
+    let d = direct_distance.get();
     let k = if d > 10000.0 {
         0.0048
     } else if d > 6000.0 {
@@ -67,8 +67,9 @@ pub fn contribution(total_distance: Distance, game_mode: GameMode, ci: Ci) -> f3
         0.0064
     };
 
-    let base = (k * d * (3.0 - ci.get() as f32 / 100.0)).min(152.0);
-    base * game_mode.contribution_multiplier() * 0.875
+    let contribution =
+        (k * d * (3.0 - ci.get() as f32 / 100.0) * game_mode.contribution_multiplier()).min(152.0);
+    contribution * 0.875
 }
 
 #[inline]

@@ -326,7 +326,7 @@ AircraftRoute AircraftRoute::create(
     acr.profit =
         (acr.income - acr.fuel * user.fuel_price / 1000.0 - acr.co2 * user.co2_price / 1000.0 - acr.acheck_cost -
          acr.repair_cost);
-    acr.contribution = AircraftRoute::calc_contribution(full_distance, user, acr.ci);
+    acr.contribution = AircraftRoute::calc_contribution(acr.route.direct_distance, user, acr.ci);
 
     acr.valid = true;
     return acr;
@@ -497,9 +497,9 @@ inline float AircraftRoute::calc_contribution(double distance, const User& user,
     else if (distance > 6000)
         multiplier = 0.0032f;
 
-    float contribution = std::min(multiplier * static_cast<float>(distance) * (3 - ci / 100.0f), 152.0f);
+    float contribution = multiplier * static_cast<float>(distance) * (3 - ci / 100.0f);
     if (user.game_mode == User::GameMode::REALISM) contribution *= 1.5f;
-    return contribution * 0.875f;
+    return std::min(contribution, 152.0f) * 0.875f;
 }
 
 const string Route::repr(const Route& r) {

@@ -103,8 +103,8 @@ Again, our goal is to express the objective function $J$ with inputs $d$, $v$, $
         1 & \text{if easy}
     \end{cases} \\
     k &= \begin{cases}
-        0.0064 & \text{if } d < 6000 \\
-        0.0032 & \text{if } 6000 < d < 10000 \\
+        0.0064 & \text{if } d \leq 6000 \\
+        0.0032 & \text{if } 6000 < d \leq 10000 \\
         0.0048 & \text{if } d > 10000 \\        
     \end{cases}
     \end{align*}

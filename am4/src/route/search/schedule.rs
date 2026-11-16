@@ -236,7 +236,7 @@ impl<'a> ConcreteRoutes<'a> {
                 )),
             };
 
-            let contribution = metrics::contribution(total_distance, *game_mode, ci);
+            let contribution = metrics::contribution(route.direct_distance, *game_mode, ci);
             let acheck = metrics::acheck_cost(ac.check_cost, ac.maint, flight_time, *game_mode);
             let repair = metrics::repair_cost(ac.cost, settings.training.repair);
             let fuel = metrics::fuel(ac.fuel, total_distance, settings.training.fuel, ci);
